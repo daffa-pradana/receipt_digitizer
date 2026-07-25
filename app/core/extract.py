@@ -1,5 +1,7 @@
 import re
 
+from rapidfuzz import fuzz
+
 # Priority order matters: more specific/reliable keywords are checked first,
 # so "Total" wins over "Tunai" (cash given) when both appear on a receipt.
 TOTAL_KEYWORDS = (
@@ -25,7 +27,7 @@ CATEGORIES = {
     ),
     "F&B": (
         "kopi", "coffee", "resto", "cafe", "kfc", "mcd", "warung",
-        "janji jiwa", "hokben", "richeese",
+        "janji jiwa", "hokben", "richeese", "tuku",
     ),
     "Transport": (
         "grab", "gojek", "pertamina", "shell", "spbu", "mrt", "toll", "e-toll",
@@ -37,6 +39,15 @@ CATEGORIES = {
 }
 
 DEFAULT_CATEGORY = "Uncategorised"
+
+# Rule-based, not ML: rapidfuzz scores classic edit-distance similarity between
+# two strings, the same bucket as the regex/dictionary matching above. OCR
+# regularly drops or swaps a character in a keyword (e.g. "TUKU" -> "TUU"),
+# which breaks an exact substring check, so keywords are matched fuzzily
+# against a similarity threshold instead. 85 was picked empirically: high
+# enough that unrelated receipt text (e.g. "BENGKEL MOTOR JAYA") doesn't
+# cross it by chance, low enough to still catch one-character OCR typos.
+FUZZY_MATCH_THRESHOLD = 85
 
 
 def normalize_amount(raw: str) -> float:
@@ -76,11 +87,20 @@ def _largest_amount(lines: list[str]) -> float | None:
 
 
 def _match_known_merchant(lowered_text: str) -> tuple[str, str] | None:
+    """Fuzzy keyword lookup against CATEGORIES, tolerant of OCR typos.
+
+    Scores every keyword with rapidfuzz's partial_ratio (best-aligned
+    substring similarity) and keeps the highest-scoring keyword that clears
+    FUZZY_MATCH_THRESHOLD. Ties keep the first keyword found, so results are
+    deterministic given CATEGORIES' fixed iteration order.
+    """
+    best: tuple[float, str, str] | None = None
     for category, keywords in CATEGORIES.items():
         for keyword in keywords:
-            if keyword in lowered_text:
-                return category, keyword
-    return None
+            score = fuzz.partial_ratio(keyword, lowered_text)
+            if score >= FUZZY_MATCH_THRESHOLD and (best is None or score > best[0]):
+                best = (score, category, keyword)
+    return (best[1], best[2]) if best else None
 
 
 def find_category(text: str) -> str:

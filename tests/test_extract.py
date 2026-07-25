@@ -131,6 +131,21 @@ def test_category_and_merchant_for_traveloka_receipt():
     assert find_merchant(text) == "Traveloka"
 
 
+def test_category_matches_fuzzy_ocr_typo():
+    # Reproduces a real "Kopi Tuku" receipt where the merchant name OCR'd as
+    # "TUU" (dropped the "k"), losing the exact substring match against the
+    # "tuku" keyword. Fuzzy matching should still catch the near-miss.
+    text = "\n".join(["TUU", "Jl Kemang Raya", "Total Rp 25.000"])
+    assert find_category(text) == "F&B"
+
+
+def test_fuzzy_matching_does_not_over_match_unrelated_text():
+    # "giant" (Groceries) is a partial, coincidental fuzzy match against this
+    # unrelated car workshop receipt, but it shouldn't clear the threshold.
+    text = "\n".join(["BENGKEL MOTOR JAYA", "Ganti Oli", "Total Rp 85.000"])
+    assert find_category(text) == "Uncategorised"
+
+
 def test_extract_returns_full_result():
     text = "KOPI KENANGAN\nTotal Rp 25.000"
     result = extract(text, confidence=0.87)
