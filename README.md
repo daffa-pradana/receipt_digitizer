@@ -1,6 +1,20 @@
 # Receipt Digitizer (Buku Kas Digital)
 
-Turn up to 5 receipt photos into a categorised expense record with a live spending pie chart. Runs fully local via Docker. OCR is done on-device with EasyOCR, so no cloud API and no API keys.
+Turn up to 5 receipt photos into a categorised expense record with a live
+spending dashboard. Runs fully local via Docker. OCR is done on-device with
+EasyOCR, so no cloud API and no API keys.
+
+## Project status
+
+The app below (Streamlit UI) is the working demoed version. It's currently
+being revised in response to lecturer feedback — see
+**[`docs/ACTION_PLAN.md`](docs/ACTION_PLAN.md)** for live progress, and
+`docs/PLAN_ACCURACY_CATEGORIZATION.md` / `docs/PLAN_DASHBOARD_UI.md` for the
+locked plans behind that work. In short: categorization is getting smarter
+(a growing merchant knowledge base instead of a fixed keyword list), and
+the single pie chart is becoming a full dashboard with accounts, built as a
+separate TypeScript frontend. Neither of those is finished yet — what's
+below describes what runs today.
 
 ## What it does
 
@@ -74,16 +88,23 @@ gh pr create --base main   # or open the PR from the GitHub UI
 ## Project structure
 
 ```
-app/main.py          Streamlit UI
+app/main.py          Streamlit UI (current)
+app/api.py            FastAPI JSON layer (in progress, see docs/ACTION_PLAN.md Phase 8)
 app/core/            preprocessing, OCR, extraction, database (UI-independent)
-tests/               extraction unit tests + sample receipts
-docs/                PRD, architecture, action plan
+web/                  TypeScript + React frontend (in progress, Phase 8)
+data/                 category taxonomy + merchant seed data (in progress, Phase 7)
+tests/                extraction unit tests + sample receipts
+docs/                 PRD, architecture, action plan, locked feedback-response plans, design reference
 Dockerfile, docker-compose.yml, requirements.txt
 ```
 
 ## Notes
 
-- OCR is the machine learning part. Amount and category extraction are rule based (see `docs/PRD.md`, section 8).
+- OCR is the machine learning part. Amount and category extraction are
+  rule based / knowledge based (see `docs/PRD.md` section 8 and
+  `docs/PLAN_ACCURACY_CATEGORIZATION.md`).
+- Categories follow the COICOP 2018 household-expenditure classification —
+  see `docs/TAXONOMY.md`.
 - Amounts assume Indonesian formatting (`Rp 25.000` = 25,000).
 - Do not expose PostgreSQL publicly when deploying; keep it on the internal Docker network.
 
