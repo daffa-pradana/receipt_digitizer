@@ -4,6 +4,13 @@ This is the shared source of truth for what's done and what's left. Check items 
 
 Status legend: `[x]` done · `(in progress)` next to a phase title means actively being worked · unmarked phases haven't started.
 
+> **Phases 7 and 8 are new**, added in response to two rounds of lecturer
+> feedback after the original demo. Full rationale and design for each
+> lives in its own locked plan doc — `PLAN_ACCURACY_CATEGORIZATION.md`
+> (Phase 7) and `PLAN_DASHBOARD_UI.md` (Phase 8) — so this tracker stays
+> checkbox-and-status only. Don't relitigate those plans here; if a real
+> blocker forces a change, update the relevant plan doc in the same PR.
+
 ## Current status
 
 Split rationale: Daffa owns everything that needs Docker/WSL/Python fluency to build or debug. siapahayooo1709 owns demo-day legwork, PR review, and small self-contained content contributions (e.g. the category dictionary) that don't need git/terminal at all — see his phases for how.
@@ -17,9 +24,11 @@ Split rationale: Daffa owns everything that needs Docker/WSL/Python fluency to b
 | Pre-demo accuracy hardening | Daffa | ✅ Done |
 | 4: Dockerize and full run | Daffa | ✅ Done |
 | 5: Demo prep | siapahayooo1709 | 🔄 In progress |
-| 6: Deployment (post-demo) | Daffa | ⬜ Not started |
+| 6: Deployment (post-demo) | Daffa | ⬜ Not started — do after 7 and 8 |
+| 7: Accuracy & categorization upgrade (feedback #1) | Daffa | 🔄 In progress |
+| 8: Dashboard, API & accounts (feedback #2) | Daffa | ⬜ Not started (design done) |
 
-**Ongoing (not phase-bound):** siapahayooo1709 reviews/approves every PR; he can also update the `CATEGORIES` dict in `app/core/extract.py` directly via GitHub's web "Edit this file" button (opens a PR for him automatically, no git/terminal needed) whenever he thinks of an Indonesian merchant keyword that's missing.
+**Ongoing (not phase-bound):** siapahayooo1709 reviews/approves every PR; he can also update the merchant keyword dictionary directly via GitHub's web "Edit this file" button (opens a PR for him automatically, no git/terminal needed) whenever he thinks of an Indonesian merchant keyword that's missing. **Note:** once Phase 7.2 lands, this moves from `app/core/extract.py`'s `CATEGORIES` dict to `data/categories.json` — same no-terminal editing experience, different file path.
 
 ---
 
@@ -113,10 +122,58 @@ Testing all 5 receipts in `tests/sample_receipts/` against `tests/supposed_resul
 
 ## Phase 6: Deployment (after the demo)
 
+> **Sequencing note:** do this *after* Phases 7 and 8, not before. The
+> point of deploying is to show the lecturer the improved app (better
+> categorization, real dashboard, accounts), not the pre-feedback version.
+
 - [ ] Small VPS provisioned, Docker installed, repo cloned, `.env` copied, `docker compose up -d`
-- [ ] Only port 8501 published; Postgres stays on the internal Docker network
-- [ ] (Optional) custom Flask + JS frontend added in a `web/` folder, reusing `core/` untouched
+- [ ] Only the app/web port(s) published; Postgres stays on the internal Docker network
+- [ ] Frontend (`web/`, once Phase 8 lands) built and served — exact mechanism decided during Phase 8.5
+
+---
+
+## Phase 7: Accuracy & categorization upgrade (lecturer feedback #1) — 🔄 In progress
+
+**Full plan and rationale:** `PLAN_ACCURACY_CATEGORIZATION.md` (locked —
+implement against it, don't relitigate the decisions table mid-build).
+**Taxonomy reference:** `TAXONOMY.md`.
+
+- [x] 7.0 RapidFuzz keyword matching in `extract.py` — done, merged to `main`
+- [x] 7.1 Write `docs/TAXONOMY.md` recording the COICOP decision — done (this handoff)
+- [ ] 7.2 Extract `CATEGORIES` dict → `data/categories.json` with COICOP metadata (pure refactor, no behaviour change; existing tests should pass unchanged)
+- [ ] 7.3 `merchant_categories` table + `init_schema()` seeding from `categories.json` + write-back on Save + categorization cascade steps 1–3
+- [ ] 7.4 NSI import script → `data/brands_id.json`, seeded as `source='nsi'`
+- [ ] 7.5 Receipt-body keyword fallback (cascade step 4)
+
+**Acceptance:** a merchant outside the seed dictionary (the example that
+triggered this — "Circle K"), once corrected once in the review table, is
+categorised correctly on every subsequent receipt without a code change.
+
+---
+
+## Phase 8: Dashboard, API & accounts (lecturer feedback #2) — ⬜ Not started (design done)
+
+**Full plan and rationale:** `PLAN_DASHBOARD_UI.md` (locked). **Visual
+design:** `docs/design/` (Claude Design artifact + exported prototype,
+already complete).
+
+- [x] 8.0 Dashboard UI designed in Claude Design — done; see `docs/design/README.md` for the artifact link and exported prototype covering all 6 pages
+- [ ] 8.1 Add `transaction_date` as a manual field in the review table + schema (`transactions.transaction_date`)
+- [ ] 8.2 `users` table + minimal auth (sign up, log in, log out; passwords hashed via bcrypt, nothing else) + `user_id` on `transactions`
+- [ ] 8.3 FastAPI layer (`app/api.py`) exposing `core/` as JSON endpoints: KPIs, spending-by-category, spending-by-period, transaction list, auth
+- [ ] 8.4 Scaffold `web/` (TypeScript + React); implement the 6 pages from `docs/design/`, wired to real API data (not the exported prototype's mock data) — **first decide which color variant to build** (see `docs/design/README.md`)
+- [ ] 8.5 Add the new service(s) to `docker-compose.yml` so one command still brings up the whole stack
+- [ ] 8.6 Retire Streamlit once `web/` is verified working end to end; keep both running in parallel until then so there's always a working demo
+
+**Acceptance:** a user can sign up, log in, upload/review/save receipts
+(including confirming a transaction date), and see their own dashboard
+(KPI cards, spending trend, category breakdown, transaction ledger) —
+separate from any other account's data.
+
+---
 
 ## Suggested commit rhythm
 
 Small, phase-aligned commits via PR: `chore: scaffold + docker`, `feat: core preprocessing`, `feat: ocr wrapper`, `feat: rule-based extraction + tests`, `feat: postgres layer`, `feat: streamlit ui`, `docs: readme`. Pull after each merged PR so neither of you is ever reviewing a large diff.
+
+For Phases 7–8, similarly: `docs: taxonomy`, `feat: categories.json refactor`, `feat: merchant categorization cascade`, `feat: nsi seed import`, `feat: transaction date field`, `feat: accounts + auth`, `feat: fastapi layer`, `feat: web dashboard scaffold`, `chore: retire streamlit`.
