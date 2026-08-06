@@ -140,8 +140,8 @@ implement against it, don't relitigate the decisions table mid-build).
 
 - [x] 7.0 RapidFuzz keyword matching in `extract.py` — done, merged to `main`
 - [x] 7.1 Write `docs/TAXONOMY.md` recording the COICOP decision — done (this handoff)
-- [ ] 7.2 Extract `CATEGORIES` dict → `data/categories.json` with COICOP metadata (pure refactor, no behaviour change; existing tests should pass unchanged)
-- [ ] 7.3 `merchant_categories` table + `init_schema()` seeding from `categories.json` + write-back on Save + categorization cascade steps 1–3
+- [x] 7.2 Extract `CATEGORIES` dict → `data/categories.json` with COICOP metadata (pure refactor, no behaviour change; existing tests should pass unchanged) — done, merged to `main` (PR #10)
+- [x] 7.3 `merchant_categories` table + `init_schema()` seeding from `categories.json` + write-back on Save + categorization cascade steps 1–3 — done, merged to `main` (PR #11). Not yet verified against a live Postgres/Docker run — do that before demo.
 - [ ] 7.4 NSI import script → `data/brands_id.json`, seeded as `source='nsi'`
 - [ ] 7.5 Receipt-body keyword fallback (cascade step 4)
 

@@ -30,21 +30,32 @@
         "grab", "gojek", "pertamina", "shell", "spbu", "mrt", "toll", "e-toll",
         "traveloka", "tiket.com", "kereta api", "citilink", "garuda",
         "lion air", "batik air"
-      ]
+      ],
+      "content_keywords": ["pertalite", "pertamax", "solar"]
     },
     {
       "id": "health",
       "label": "Pharmacy",
       "coicop_division": "06 (+13.1)",
       "coicop_label": "Health",
-      "keywords": ["apotek", "kimia farma", "guardian", "watsons", "century", "k24"]
+      "keywords": ["apotek", "kimia farma", "guardian", "watsons", "century", "k24"],
+      "content_keywords": ["obat"]
     },
     {
       "id": "entertainment",
       "label": "Entertainment",
       "coicop_division": "09",
       "coicop_label": "Recreation, sport and culture",
-      "keywords": ["xxi", "cgv", "cinepolis", "bioskop", "m-tix"]
+      "keywords": ["xxi", "cgv", "cinepolis", "bioskop", "m-tix"],
+      "content_keywords": ["studio"]
+    },
+    {
+      "id": "tobacco",
+      "label": "Tobacco",
+      "coicop_division": "02",
+      "coicop_label": "Alcoholic beverages, tobacco and narcotics",
+      "keywords": [],
+      "content_keywords": ["rokok", "gudang garam", "sampoerna", "djarum", "marlboro"]
     }
   ]
 }
