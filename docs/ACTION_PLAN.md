@@ -149,6 +149,17 @@ implement against it, don't relitigate the decisions table mid-build).
 triggered this — "Circle K"), once corrected once in the review table, is
 categorised correctly on every subsequent receipt without a code change.
 
+**Real bug found during the first live Docker verification since 7.2** (see
+`fix/docker-missing-data-dir`): the `Dockerfile` only ever `COPY`'d `app/`
+into the image, never `data/` — so `extract.py`'s
+`data/categories.json` read raised `FileNotFoundError` at import time
+inside the container. This broke the built image for **both** Streamlit and
+the new FastAPI layer, silently, since 7.2 merged (nobody had rebuilt and
+run the actual image since then). Fixed by adding `COPY data/ ./data/`
+alongside the existing `COPY app/ ./app/`. This is the kind of gap the
+"not yet verified against a live Docker run" notes above were flagging -
+now confirmed and closed.
+
 ---
 
 ## Phase 8: Dashboard, API & accounts (lecturer feedback #2) — 🔄 In progress
