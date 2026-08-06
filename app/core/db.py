@@ -21,20 +21,23 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 CREATE TABLE IF NOT EXISTS transactions (
-    id          SERIAL PRIMARY KEY,
-    source_file TEXT,
-    merchant    TEXT,
-    category    TEXT NOT NULL DEFAULT 'Uncategorised',
-    amount      NUMERIC(14,2) NOT NULL,
-    raw_text    TEXT,
-    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+    id               SERIAL PRIMARY KEY,
+    source_file      TEXT,
+    merchant         TEXT,
+    category         TEXT NOT NULL DEFAULT 'Uncategorised',
+    amount           NUMERIC(14,2) NOT NULL,
+    transaction_date DATE,
+    raw_text         TEXT,
+    created_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 -- ADD COLUMN IF NOT EXISTS: CREATE TABLE IF NOT EXISTS above is a no-op on
--- a transactions table that already existed pre-Phase-8.2, so the new
--- column needs its own idempotent migration for databases created before
--- accounts existed. Nullable: rows saved before accounts existed have no
--- owner, and this app was single-user until now.
+-- a transactions table that already existed pre-Phase-8, so new columns
+-- need their own idempotent migration for databases created before they
+-- existed.
+ALTER TABLE transactions ADD COLUMN IF NOT EXISTS transaction_date DATE;
+-- Nullable: rows saved before accounts existed have no owner, and this app
+-- was single-user until now.
 ALTER TABLE transactions ADD COLUMN IF NOT EXISTS user_id INTEGER REFERENCES users(id);
 
 CREATE TABLE IF NOT EXISTS merchant_categories (
@@ -195,6 +198,7 @@ def insert_transactions(rows: list[dict]) -> None:
             row.get("merchant"),
             row.get("category") or "Uncategorised",
             row["amount"],
+            row.get("transaction_date"),
             row.get("user_id"),
             row.get("raw_text"),
         )
@@ -205,7 +209,8 @@ def insert_transactions(rows: list[dict]) -> None:
         execute_values(
             cur,
             """
-            INSERT INTO transactions (source_file, merchant, category, amount, user_id, raw_text)
+            INSERT INTO transactions
+                (source_file, merchant, category, amount, transaction_date, user_id, raw_text)
             VALUES %s
             """,
             values,
