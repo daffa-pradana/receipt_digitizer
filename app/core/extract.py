@@ -1,4 +1,6 @@
+import json
 import re
+from pathlib import Path
 
 from rapidfuzz import fuzz
 
@@ -20,23 +22,21 @@ AMOUNT_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
-CATEGORIES = {
-    "Groceries": (
-        "alfamart", "indomaret", "superindo", "hypermart", "giant",
-        "naga swalayan", "tip top", "lotte",
-    ),
-    "F&B": (
-        "kopi", "coffee", "resto", "cafe", "kfc", "mcd", "warung",
-        "janji jiwa", "hokben", "richeese", "tuku",
-    ),
-    "Transport": (
-        "grab", "gojek", "pertamina", "shell", "spbu", "mrt", "toll", "e-toll",
-        "traveloka", "tiket.com", "kereta api", "citilink", "garuda",
-        "lion air", "batik air",
-    ),
-    "Pharmacy": ("apotek", "kimia farma", "guardian", "watsons", "century", "k24"),
-    "Entertainment": ("xxi", "cgv", "cinepolis", "bioskop", "m-tix"),
-}
+CATEGORIES_FILE = Path(__file__).resolve().parents[2] / "data" / "categories.json"
+
+
+def _load_categories() -> dict[str, tuple[str, ...]]:
+    """Load the {label: keywords} mapping from data/categories.json.
+
+    Order matters: _match_known_merchant breaks ties by first match found,
+    so iteration order must match the file's category order (preserved by
+    dict insertion order in Python 3.7+).
+    """
+    data = json.loads(CATEGORIES_FILE.read_text(encoding="utf-8"))
+    return {entry["label"]: tuple(entry["keywords"]) for entry in data["categories"]}
+
+
+CATEGORIES = _load_categories()
 
 DEFAULT_CATEGORY = "Uncategorised"
 
