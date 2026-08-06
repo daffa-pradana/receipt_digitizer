@@ -4,6 +4,7 @@ from app.core.extract import (
     find_category,
     find_merchant,
     normalize_amount,
+    normalize_merchant_key,
 )
 
 
@@ -155,3 +156,41 @@ def test_extract_returns_full_result():
         "amount": 25000.0,
         "confidence": 0.87,
     }
+
+
+def test_normalize_merchant_key_strips_legal_suffix_and_punctuation():
+    assert normalize_merchant_key("PT. Circle K Indonesia, Tbk") == "circle k indonesia"
+
+
+def test_normalize_merchant_key_collapses_whitespace():
+    assert normalize_merchant_key("  Circle   K  ") == "circle k"
+
+
+def test_category_cascade_exact_merchant_match_beats_default():
+    # The "Circle K" case from PLAN_ACCURACY_CATEGORIZATION.md: a merchant
+    # outside data/categories.json's keywords falls to Uncategorised on its
+    # own, but is recognised once a prior user correction exists in
+    # merchant_categories (simulated here via merchant_lookup).
+    text = "CIRCLE K SUDIRMAN\nTotal Rp 25.000"
+    assert find_category(text) == "Uncategorised"
+
+    merchant_lookup = {"circle k sudirman": "groceries"}
+    assert find_category(text, merchant_lookup=merchant_lookup) == "Groceries"
+
+
+def test_category_cascade_fuzzy_merchant_match():
+    # A different branch's receipt has a one-letter OCR typo against the
+    # exact key stored from a prior correction - step 2 (fuzzy match on
+    # merchant_lookup keys) should still catch it.
+    text = "SATE KHAS SENAYN\nTotal Rp 45.000"
+    merchant_lookup = {"sate khas senayan": "food_beverage"}
+    assert find_category(text, merchant_lookup=merchant_lookup) == "F&B"
+
+
+def test_category_cascade_falls_back_to_categories_json_when_lookup_misses():
+    # merchant_lookup is present but has nothing relevant - cascade should
+    # still fall through to the data/categories.json keyword match (step 3)
+    # instead of defaulting straight to Uncategorised.
+    text = "ALFAMART SUKAJADI\nTotal Rp 25.000"
+    merchant_lookup = {"random unrelated merchant": "transport"}
+    assert find_category(text, merchant_lookup=merchant_lookup) == "Groceries"
