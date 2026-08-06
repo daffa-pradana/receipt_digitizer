@@ -1,0 +1,81 @@
+.upload-dropzone {
+  text-align: center;
+  border: 2px dashed var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.upload-dropzone input[type="file"] {
+  display: none;
+}
+
+.upload-hint {
+  font-size: 13px;
+}
+
+.upload-success {
+  color: var(--color-success);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-row {
+  display: flex;
+  gap: 20px;
+}
+
+.review-thumb {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+}
+
+.review-fields {
+  flex: 1;
+  min-width: 0;
+}
+
+.review-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.review-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.upload-save-btn {
+  align-self: flex-start;
+}
+
+@media (max-width: 700px) {
+  .review-row {
+    flex-direction: column;
+  }
+
+  .review-thumb {
+    width: 100%;
+    height: 160px;
+  }
+
+  .review-fields-grid {
+    grid-template-columns: 1fr;
+  }
+}

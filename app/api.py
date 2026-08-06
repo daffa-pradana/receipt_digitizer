@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager
 
 import psycopg2
 from fastapi import Depends, FastAPI, File, HTTPException, UploadFile, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, EmailStr, Field
 import jwt
@@ -33,6 +34,19 @@ async def _lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Receipt Digitizer API", lifespan=_lifespan)
+
+# web/ (Vite dev server or the dockerized nginx build, both on :5173) is a
+# different origin than the API (:8000), so the browser blocks requests
+# without this. Explicit origins rather than "*", since the app sends an
+# Authorization header on every authenticated request.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 _bearer_scheme = HTTPBearer()
 
 
