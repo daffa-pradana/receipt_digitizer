@@ -25,7 +25,7 @@ Split rationale: Daffa owns everything that needs Docker/WSL/Python fluency to b
 | 4: Dockerize and full run | Daffa | ✅ Done |
 | 5: Demo prep | siapahayooo1709 | 🔄 In progress |
 | 6: Deployment (post-demo) | Daffa | ⬜ Not started — do after 7 and 8 |
-| 7: Accuracy & categorization upgrade (feedback #1) | Daffa | 🔄 In progress |
+| 7: Accuracy & categorization upgrade (feedback #1) | Daffa | ✅ Done (pending live DB verification) |
 | 8: Dashboard, API & accounts (feedback #2) | Daffa | ⬜ Not started (design done) |
 
 **Ongoing (not phase-bound):** siapahayooo1709 reviews/approves every PR; he can also update the merchant keyword dictionary directly via GitHub's web "Edit this file" button (opens a PR for him automatically, no git/terminal needed) whenever he thinks of an Indonesian merchant keyword that's missing. **Note:** once Phase 7.2 lands, this moves from `app/core/extract.py`'s `CATEGORIES` dict to `data/categories.json` — same no-terminal editing experience, different file path.
@@ -132,7 +132,7 @@ Testing all 5 receipts in `tests/sample_receipts/` against `tests/supposed_resul
 
 ---
 
-## Phase 7: Accuracy & categorization upgrade (lecturer feedback #1) — 🔄 In progress
+## Phase 7: Accuracy & categorization upgrade (lecturer feedback #1) — ✅ Done (pending live DB verification)
 
 **Full plan and rationale:** `PLAN_ACCURACY_CATEGORIZATION.md` (locked —
 implement against it, don't relitigate the decisions table mid-build).
@@ -142,8 +142,8 @@ implement against it, don't relitigate the decisions table mid-build).
 - [x] 7.1 Write `docs/TAXONOMY.md` recording the COICOP decision — done (this handoff)
 - [x] 7.2 Extract `CATEGORIES` dict → `data/categories.json` with COICOP metadata (pure refactor, no behaviour change; existing tests should pass unchanged) — done, merged to `main` (PR #10)
 - [x] 7.3 `merchant_categories` table + `init_schema()` seeding from `categories.json` + write-back on Save + categorization cascade steps 1–3 — done, merged to `main` (PR #11). Not yet verified against a live Postgres/Docker run — do that before demo.
-- [ ] 7.4 NSI import script → `data/brands_id.json`, seeded as `source='nsi'`
-- [ ] 7.5 Receipt-body keyword fallback (cascade step 4)
+- [x] 7.4 NSI import script → `data/brands_id.json`, seeded as `source='nsi'` — done. `scripts/import_nsi.py` filters OSM's Name Suggestion Index to Indonesia (267 brands across groceries/transport/health/entertainment/food_beverage), committed as `data/brands_id.json`. Confirms the Circle K motivating example is in NSI's data. Not yet verified against a live Postgres/Docker run — do that before demo.
+- [x] 7.5 Receipt-body keyword fallback (cascade step 4) — done, merged to `main` (PR #12). Added a `content_keywords` field to `data/categories.json` and a new Tobacco category (COICOP division 02, previously missing from the app).
 
 **Acceptance:** a merchant outside the seed dictionary (the example that
 triggered this — "Circle K"), once corrected once in the review table, is
