@@ -3,6 +3,7 @@ from app.core.extract import (
     find_amount,
     find_category,
     find_merchant,
+    merchant_category_entry,
     normalize_amount,
     normalize_merchant_key,
 )
@@ -209,3 +210,19 @@ def test_content_keyword_fallback_does_not_override_known_merchant_match():
     # keyword found elsewhere on the same receipt (step 3 before step 4).
     text = "\n".join(["ALFAMART SUKAJADI", "ROKOK GUDANG GARAM", "Total Rp 24.000"])
     assert find_category(text) == "Groceries"
+
+
+def test_merchant_category_entry_builds_write_back_row():
+    assert merchant_category_entry("Circle K Sudirman", "Groceries") == (
+        "circle k sudirman",
+        "Circle K Sudirman",
+        "groceries",
+    )
+
+
+def test_merchant_category_entry_skips_uncategorised():
+    assert merchant_category_entry("Some Unknown Shop", "Uncategorised") is None
+
+
+def test_merchant_category_entry_skips_empty_merchant():
+    assert merchant_category_entry("", "Groceries") is None

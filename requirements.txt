@@ -9,3 +9,8 @@ psycopg2-binary
 python-dotenv
 rapidfuzz
 bcrypt
+fastapi
+uvicorn[standard]
+pyjwt
+python-multipart
+email-validator
