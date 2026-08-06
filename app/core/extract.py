@@ -25,20 +25,40 @@ AMOUNT_PATTERN = re.compile(
 CATEGORIES_FILE = Path(__file__).resolve().parents[2] / "data" / "categories.json"
 
 
-def _load_categories() -> dict[str, tuple[str, ...]]:
-    """Load the {label: keywords} mapping from data/categories.json.
-
-    Order matters: _match_known_merchant breaks ties by first match found,
-    so iteration order must match the file's category order (preserved by
-    dict insertion order in Python 3.7+).
-    """
+def _load_category_records() -> list[dict]:
     data = json.loads(CATEGORIES_FILE.read_text(encoding="utf-8"))
-    return {entry["label"]: tuple(entry["keywords"]) for entry in data["categories"]}
+    return data["categories"]
 
 
-CATEGORIES = _load_categories()
+# Order matters: _match_known_merchant breaks ties by first match found, so
+# iteration order must match the file's category order (preserved by dict
+# insertion order in Python 3.7+).
+CATEGORY_RECORDS = _load_category_records()
+
+# {label: keywords}, e.g. "Groceries" -> ("alfamart", "indomaret", ...)
+CATEGORIES = {record["label"]: tuple(record["keywords"]) for record in CATEGORY_RECORDS}
+
+# merchant_categories.category stores COICOP-derived category IDs (e.g.
+# "groceries"), while transactions.category and the UI use display labels
+# (e.g. "Groceries") - these two maps convert between them.
+ID_TO_LABEL = {record["id"]: record["label"] for record in CATEGORY_RECORDS}
+LABEL_TO_ID = {record["label"]: record["id"] for record in CATEGORY_RECORDS}
 
 DEFAULT_CATEGORY = "Uncategorised"
+
+_LEGAL_SUFFIX_PATTERN = re.compile(r"\b(pt|cv|tbk)\b\.?", re.IGNORECASE)
+_NON_ALNUM_PATTERN = re.compile(r"[^a-z0-9\s]")
+
+
+def normalize_merchant_key(name: str) -> str:
+    """Normalise a merchant name into merchant_categories' lookup key.
+
+    Lowercase, legal suffixes (PT/CV/Tbk) and punctuation stripped, so
+    "PT. Circle K Indonesia, Tbk" and "Circle K" converge on the same key.
+    """
+    lowered = _LEGAL_SUFFIX_PATTERN.sub(" ", name.lower())
+    lowered = _NON_ALNUM_PATTERN.sub(" ", lowered)
+    return re.sub(r"\s+", " ", lowered).strip()
 
 # Rule-based, not ML: rapidfuzz scores classic edit-distance similarity between
 # two strings, the same bucket as the regex/dictionary matching above. OCR
@@ -103,7 +123,37 @@ def _match_known_merchant(lowered_text: str) -> tuple[str, str] | None:
     return (best[1], best[2]) if best else None
 
 
-def find_category(text: str) -> str:
+def _best_fuzzy_key(key: str, candidates) -> str | None:
+    """Highest-scoring candidate key that clears FUZZY_MATCH_THRESHOLD, or None."""
+    best_score = 0.0
+    best_candidate = None
+    for candidate in candidates:
+        score = fuzz.ratio(key, candidate)
+        if score > best_score:
+            best_score, best_candidate = score, candidate
+    return best_candidate if best_score >= FUZZY_MATCH_THRESHOLD else None
+
+
+def find_category(text: str, merchant_lookup: dict[str, str] | None = None) -> str:
+    """Categorisation cascade (docs/PLAN_ACCURACY_CATEGORIZATION.md section 3.2).
+
+    1. Exact match on the normalised merchant name in merchant_lookup
+       (merchant_categories table: user corrections + seed + NSI data).
+    2. Fuzzy match against merchant_lookup's keys.
+    3. Fuzzy keyword match against data/categories.json (pre-7.3 behaviour),
+       used whenever merchant_lookup is empty/unset or steps 1-2 miss.
+    merchant_lookup is caller-supplied (not queried here) so this stays a
+    pure function extract.py's tests can exercise without a database.
+    """
+    if merchant_lookup:
+        merchant_key = normalize_merchant_key(find_merchant(text))
+        if merchant_key in merchant_lookup:
+            return ID_TO_LABEL.get(merchant_lookup[merchant_key], DEFAULT_CATEGORY)
+
+        fuzzy_key = _best_fuzzy_key(merchant_key, merchant_lookup.keys())
+        if fuzzy_key:
+            return ID_TO_LABEL.get(merchant_lookup[fuzzy_key], DEFAULT_CATEGORY)
+
     match = _match_known_merchant(text.lower())
     return match[0] if match else DEFAULT_CATEGORY
 
@@ -127,10 +177,12 @@ def find_merchant(text: str) -> str:
     return first_line
 
 
-def extract(full_text: str, confidence: float = 0.0) -> dict:
+def extract(
+    full_text: str, confidence: float = 0.0, merchant_lookup: dict[str, str] | None = None
+) -> dict:
     return {
         "merchant": find_merchant(full_text),
-        "category": find_category(full_text),
+        "category": find_category(full_text, merchant_lookup=merchant_lookup),
         "amount": find_amount(full_text),
         "confidence": confidence,
     }

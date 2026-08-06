@@ -3,7 +3,7 @@ import plotly.express as px
 import streamlit as st
 
 from app.core import db, ocr, preprocess
-from app.core.extract import CATEGORIES, DEFAULT_CATEGORY, extract
+from app.core.extract import CATEGORIES, DEFAULT_CATEGORY, LABEL_TO_ID, extract, normalize_merchant_key
 
 MAX_FILES = 5
 LOW_CONFIDENCE_THRESHOLD = 0.4
@@ -23,6 +23,7 @@ def get_ocr_reader():
 
 def process_files(files) -> pd.DataFrame:
     get_ocr_reader()  # warm the cached Reader before the loop below
+    merchant_lookup = db.get_merchant_category_lookup()
 
     rows = []
     for uploaded_file in files:
@@ -33,7 +34,7 @@ def process_files(files) -> pd.DataFrame:
         confidences = [confidence for _text, confidence in lines_with_conf]
         avg_confidence = sum(confidences) / len(confidences) if confidences else 0.0
 
-        result = extract(full_text, confidence=avg_confidence)
+        result = extract(full_text, confidence=avg_confidence, merchant_lookup=merchant_lookup)
         needs_review = result["amount"] is None or avg_confidence < LOW_CONFIDENCE_THRESHOLD
         rows.append(
             {
@@ -47,6 +48,21 @@ def process_files(files) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(rows)
+
+
+def _merchant_category_entries(df: pd.DataFrame) -> list[tuple[str, str, str]]:
+    """Build (merchant_key, display_name, category_id) write-back rows.
+
+    Rows left as "Uncategorised" are skipped: there is no COICOP-derived
+    category ID for it, and it isn't confirmed knowledge worth remembering.
+    """
+    entries = []
+    for merchant, category in zip(df["merchant"], df["category"]):
+        category_id = LABEL_TO_ID.get(category)
+        if not merchant or category_id is None:
+            continue
+        entries.append((normalize_merchant_key(merchant), merchant, category_id))
+    return entries
 
 
 def render_pie_chart() -> None:
@@ -132,6 +148,7 @@ def main() -> None:
                 st.error("Every row needs an amount before saving - fill in any blank cells.")
             else:
                 db.insert_transactions(edited_df.to_dict("records"))
+                db.upsert_merchant_categories(_merchant_category_entries(edited_df))
                 st.success(f"Saved {len(edited_df)} transaction(s).")
                 del st.session_state["extracted_df"]
                 del st.session_state["uploaded_names"]
