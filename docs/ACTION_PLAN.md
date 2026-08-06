@@ -159,7 +159,7 @@ already complete).
 
 - [x] 8.0 Dashboard UI designed in Claude Design — done; see `docs/design/README.md` for the artifact link and exported prototype covering all 6 pages
 - [x] 8.1 Add `transaction_date` as a manual field in the review table + schema (`transactions.transaction_date`) — done. `DATE` column (idempotent `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`, matches `ARCHITECTURE.md`'s DDL), defaults to today in the review table, editable, capped at today (no future-dated receipts), required before Save. Not yet verified against a live Postgres/Docker run.
-- [ ] 8.2 `users` table + minimal auth (sign up, log in, log out; passwords hashed via bcrypt, nothing else) + `user_id` on `transactions`
+- [x] 8.2 `users` table + minimal auth (sign up, log in, log out; passwords hashed via bcrypt, nothing else) + `user_id` on `transactions` — done. `app/core/auth.py` (bcrypt hash/verify, unit tested) + `db.py`: `users` table, `user_id` FK on `transactions` (idempotent `ALTER TABLE`), `create_user`/`get_user_by_email`/`authenticate_user`. "Log in"/"log out" as UI flows aren't wired anywhere yet — Streamlit isn't getting an auth UI (out of scope per CLAUDE.md), that lands with the FastAPI endpoints (8.3) and `web/` pages (8.4). Not yet verified against a live Postgres/Docker run.
 - [ ] 8.3 FastAPI layer (`app/api.py`) exposing `core/` as JSON endpoints: KPIs, spending-by-category, spending-by-period, transaction list, auth
 - [ ] 8.4 Scaffold `web/` (TypeScript + React); implement the 6 pages from `docs/design/`, wired to real API data (not the exported prototype's mock data) — **first decide which color variant to build** (see `docs/design/README.md`)
 - [ ] 8.5 Add the new service(s) to `docker-compose.yml` so one command still brings up the whole stack
