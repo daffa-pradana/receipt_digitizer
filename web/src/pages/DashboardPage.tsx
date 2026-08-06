@@ -20,22 +20,22 @@ export function DashboardPage() {
 
       {kpis.error && <p className="error-text">{kpis.error}</p>}
       <div className="kpi-grid">
-        <KpiCard label="Total spent" value={kpis.data ? formatRupiah(kpis.data.total_spent) : "—"} icon="\u{1F4B0}" />
+        <KpiCard label="Total spent" value={kpis.data ? formatRupiah(kpis.data.total_spent) : "—"} icon="💰" />
         <KpiCard
           label="Transactions"
           value={kpis.data ? String(kpis.data.transaction_count) : "—"}
-          icon="\u{1F9FE}"
+          icon="🧾"
         />
-        <KpiCard label="Top category" value={kpis.data?.top_category ?? "—"} icon="\u{1F3F7}\u{FE0F}" />
+        <KpiCard label="Top category" value={kpis.data?.top_category ?? "—"} icon="🏷️" />
         <KpiCard
           label="Largest expense"
           value={kpis.data ? formatRupiah(kpis.data.largest_expense) : "—"}
-          icon="\u{1F4C8}"
+          icon="📈"
         />
         <KpiCard
           label="Average per transaction"
           value={kpis.data ? formatRupiah(kpis.data.average) : "—"}
-          icon="\u{1F4CA}"
+          icon="📊"
         />
       </div>
 
