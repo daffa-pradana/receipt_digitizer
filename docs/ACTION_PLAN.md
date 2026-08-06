@@ -182,10 +182,17 @@ already complete).
 - [x] 8.5 Add the new service(s) to `docker-compose.yml` so one command still brings up the whole stack — done. New `api` service (same image as `app`, command overridden to `uvicorn app.api:app`, port 8000) and `web` service (`web/Dockerfile`, multi-stage Node build → nginx, port 5173, SPA fallback via `web/nginx.conf`). `VITE_API_URL` is a Docker build arg (baked into the static bundle - Vite has no server process at runtime to read an env var from), defaulted to `http://localhost:8000` for local/demo use.
 - [ ] 8.6 Retire Streamlit once `web/` is verified working end to end; keep both running in parallel until then so there's always a working demo — **intentionally not done**. Neither `web/` nor the new `docker-compose.yml` services have been run for real (no browser available in this session, and `docker` isn't available in this sandbox either - only `npm run build`/`vite dev` were verified standalone). Do a full `docker compose up --build` and click through all 6 pages against a real account before even considering this.
 
-**Not yet verified for 8.4/8.5, in order of risk:**
-1. `docker compose up --build` actually brings up `app` + `api` + `web` + `db` together without port/network issues.
-2. The browser can reach `web` (`:5173`) and it can reach `api` (`:8000`) - `CORSMiddleware` was added to `app/api.py` allowing `http://localhost:5173` / `http://127.0.0.1:5173` explicitly (not `*`, since requests carry an `Authorization` header), but the actual browser round trip hasn't been exercised. If pages load but no data appears, check the browser console for CORS errors first.
-3. The actual login → dashboard → upload → save → ledger click-through, end to end, in a real browser.
+**Additional verification done without Docker** (this sandbox's `docker` binary crashes with SIGBUS - unusable here), using a real `apt`-installed Postgres 16 instead of a container, and `easyocr` stubbed at import time only (OCR itself was already verified for real earlier against the actual Docker image - this round was about everything *else*):
+- `uvicorn app.api:app` against a real Postgres: `init_schema()` created all three tables correctly (`users`, `transactions`, `merchant_categories`).
+- **CORS specifically**: an `OPTIONS` preflight from `Origin: http://localhost:5173` returned `access-control-allow-origin: http://localhost:5173` and `access-control-allow-credentials: true` - the fix works as intended.
+- Full flow re-run against real Postgres (not `TestClient`): signup → login → save a transaction → `/kpis` and `/transactions` reflect it correctly.
+- `VITE_API_URL` bake-in confirmed: building `web/` with `VITE_API_URL=http://localhost:8010` and grepping the output bundle shows `localhost:8010` present and the default `localhost:8000` absent - the Docker build-arg mechanism works as designed.
+- Built `dist/` served over plain HTTP: `index.html`, the JS bundle, and the CSS bundle all return `200`.
+
+**Still not verified, in order of risk:**
+1. `docker compose up --build` actually brings up `app` + `api` + `web` + `db` together without port/network issues - this sandbox cannot run `docker` at all, so this has never been attempted, only reasoned about from the compose file.
+2. nginx's SPA fallback (`try_files $uri /index.html` in `web/nginx.conf`) - reviewed, not exercised live (the plain-HTTP-server check above returned 404 on a client-side route, as expected without that rewrite rule; nginx itself was never actually run).
+3. The actual login → dashboard → upload → save → ledger click-through, end to end, in a real browser - still nobody has looked at a rendered page. Everything above is protocol-level (HTTP requests/responses), not "does the UI look right and not crash."
 4. Visual comparison against the actual Claude Design artifact (see caveat above).
 
 **Acceptance:** a user can sign up, log in, upload/review/save receipts
