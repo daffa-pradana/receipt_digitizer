@@ -12,14 +12,21 @@ BRANDS_ID_FILE = Path(__file__).resolve().parents[2] / "data" / "brands_id.json"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS transactions (
-    id          SERIAL PRIMARY KEY,
-    source_file TEXT,
-    merchant    TEXT,
-    category    TEXT NOT NULL DEFAULT 'Uncategorised',
-    amount      NUMERIC(14,2) NOT NULL,
-    raw_text    TEXT,
-    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+    id               SERIAL PRIMARY KEY,
+    source_file      TEXT,
+    merchant         TEXT,
+    category         TEXT NOT NULL DEFAULT 'Uncategorised',
+    amount           NUMERIC(14,2) NOT NULL,
+    transaction_date DATE,
+    raw_text         TEXT,
+    created_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- ADD COLUMN IF NOT EXISTS: CREATE TABLE IF NOT EXISTS above is a no-op on
+-- a transactions table that already existed pre-Phase-8.1, so the new
+-- column needs its own idempotent migration for databases created before
+-- this column existed.
+ALTER TABLE transactions ADD COLUMN IF NOT EXISTS transaction_date DATE;
 
 CREATE TABLE IF NOT EXISTS merchant_categories (
     merchant_key    TEXT PRIMARY KEY,
@@ -148,6 +155,7 @@ def insert_transactions(rows: list[dict]) -> None:
             row.get("merchant"),
             row.get("category") or "Uncategorised",
             row["amount"],
+            row.get("transaction_date"),
             row.get("raw_text"),
         )
         for row in rows
@@ -157,7 +165,7 @@ def insert_transactions(rows: list[dict]) -> None:
         execute_values(
             cur,
             """
-            INSERT INTO transactions (source_file, merchant, category, amount, raw_text)
+            INSERT INTO transactions (source_file, merchant, category, amount, transaction_date, raw_text)
             VALUES %s
             """,
             values,

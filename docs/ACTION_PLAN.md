@@ -26,7 +26,7 @@ Split rationale: Daffa owns everything that needs Docker/WSL/Python fluency to b
 | 5: Demo prep | siapahayooo1709 | 🔄 In progress |
 | 6: Deployment (post-demo) | Daffa | ⬜ Not started — do after 7 and 8 |
 | 7: Accuracy & categorization upgrade (feedback #1) | Daffa | ✅ Done (pending live DB verification) |
-| 8: Dashboard, API & accounts (feedback #2) | Daffa | ⬜ Not started (design done) |
+| 8: Dashboard, API & accounts (feedback #2) | Daffa | 🔄 In progress |
 
 **Ongoing (not phase-bound):** siapahayooo1709 reviews/approves every PR; he can also update the merchant keyword dictionary directly via GitHub's web "Edit this file" button (opens a PR for him automatically, no git/terminal needed) whenever he thinks of an Indonesian merchant keyword that's missing. **Note:** once Phase 7.2 lands, this moves from `app/core/extract.py`'s `CATEGORIES` dict to `data/categories.json` — same no-terminal editing experience, different file path.
 
@@ -151,14 +151,14 @@ categorised correctly on every subsequent receipt without a code change.
 
 ---
 
-## Phase 8: Dashboard, API & accounts (lecturer feedback #2) — ⬜ Not started (design done)
+## Phase 8: Dashboard, API & accounts (lecturer feedback #2) — 🔄 In progress
 
 **Full plan and rationale:** `PLAN_DASHBOARD_UI.md` (locked). **Visual
 design:** `docs/design/` (Claude Design artifact + exported prototype,
 already complete).
 
 - [x] 8.0 Dashboard UI designed in Claude Design — done; see `docs/design/README.md` for the artifact link and exported prototype covering all 6 pages
-- [ ] 8.1 Add `transaction_date` as a manual field in the review table + schema (`transactions.transaction_date`)
+- [x] 8.1 Add `transaction_date` as a manual field in the review table + schema (`transactions.transaction_date`) — done. `DATE` column (idempotent `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`, matches `ARCHITECTURE.md`'s DDL), defaults to today in the review table, editable, capped at today (no future-dated receipts), required before Save. Not yet verified against a live Postgres/Docker run.
 - [ ] 8.2 `users` table + minimal auth (sign up, log in, log out; passwords hashed via bcrypt, nothing else) + `user_id` on `transactions`
 - [ ] 8.3 FastAPI layer (`app/api.py`) exposing `core/` as JSON endpoints: KPIs, spending-by-category, spending-by-period, transaction list, auth
 - [ ] 8.4 Scaffold `web/` (TypeScript + React); implement the 6 pages from `docs/design/`, wired to real API data (not the exported prototype's mock data) — **first decide which color variant to build** (see `docs/design/README.md`)

@@ -1,3 +1,5 @@
+import datetime
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -43,6 +45,10 @@ def process_files(files) -> pd.DataFrame:
                 "merchant": result["merchant"],
                 "category": result["category"],
                 "amount": result["amount"],
+                # Manually confirmed by the user in the review table below,
+                # not OCR-extracted (docs/PLAN_DASHBOARD_UI.md section 3) -
+                # defaults to today, the most common case, but is editable.
+                "transaction_date": datetime.date.today(),
                 "confidence": result["confidence"],
                 "raw_text": full_text,
             }
@@ -126,7 +132,10 @@ def main() -> None:
         category_options = [*CATEGORIES.keys(), DEFAULT_CATEGORY]
         edited_df = st.data_editor(
             st.session_state["extracted_df"],
-            column_order=["flag", "source_file", "merchant", "category", "amount", "confidence"],
+            column_order=[
+                "flag", "source_file", "merchant", "category", "amount",
+                "transaction_date", "confidence",
+            ],
             column_config={
                 "flag": st.column_config.TextColumn("", disabled=True, width="small"),
                 "source_file": st.column_config.TextColumn("File", disabled=True),
@@ -135,6 +144,9 @@ def main() -> None:
                     "Category", options=category_options, required=True
                 ),
                 "amount": st.column_config.NumberColumn("Amount (Rp)", min_value=0, step=1),
+                "transaction_date": st.column_config.DateColumn(
+                    "Date", required=True, max_value=datetime.date.today()
+                ),
                 "confidence": st.column_config.NumberColumn(
                     "OCR confidence", disabled=True, format="%.2f"
                 ),
@@ -146,6 +158,8 @@ def main() -> None:
         if st.button("Save"):
             if edited_df["amount"].isna().any():
                 st.error("Every row needs an amount before saving - fill in any blank cells.")
+            elif edited_df["transaction_date"].isna().any():
+                st.error("Every row needs a transaction date before saving - fill in any blank cells.")
             else:
                 db.insert_transactions(edited_df.to_dict("records"))
                 db.upsert_merchant_categories(_merchant_category_entries(edited_df))
