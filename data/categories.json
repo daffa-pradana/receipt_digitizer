@@ -1,0 +1,50 @@
+{
+  "taxonomy": "COICOP 2018 (UN Statistics Division), divisions only",
+  "categories": [
+    {
+      "id": "groceries",
+      "label": "Groceries",
+      "coicop_division": "01",
+      "coicop_label": "Food and non-alcoholic beverages",
+      "keywords": [
+        "alfamart", "indomaret", "superindo", "hypermart", "giant",
+        "naga swalayan", "tip top", "lotte"
+      ]
+    },
+    {
+      "id": "food_beverage",
+      "label": "F&B",
+      "coicop_division": "11",
+      "coicop_label": "Restaurants and accommodation services",
+      "keywords": [
+        "kopi", "coffee", "resto", "cafe", "kfc", "mcd", "warung",
+        "janji jiwa", "hokben", "richeese", "tuku"
+      ]
+    },
+    {
+      "id": "transport",
+      "label": "Transport",
+      "coicop_division": "07",
+      "coicop_label": "Transport",
+      "keywords": [
+        "grab", "gojek", "pertamina", "shell", "spbu", "mrt", "toll", "e-toll",
+        "traveloka", "tiket.com", "kereta api", "citilink", "garuda",
+        "lion air", "batik air"
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Pharmacy",
+      "coicop_division": "06 (+13.1)",
+      "coicop_label": "Health",
+      "keywords": ["apotek", "kimia farma", "guardian", "watsons", "century", "k24"]
+    },
+    {
+      "id": "entertainment",
+      "label": "Entertainment",
+      "coicop_division": "09",
+      "coicop_label": "Recreation, sport and culture",
+      "keywords": ["xxi", "cgv", "cinepolis", "bioskop", "m-tix"]
+    }
+  ]
+}
