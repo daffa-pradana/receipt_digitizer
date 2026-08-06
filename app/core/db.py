@@ -1,10 +1,14 @@
+import json
 from contextlib import closing
+from pathlib import Path
 
 import psycopg2
 from psycopg2.extras import execute_values
 
 from app import config
 from app.core.extract import CATEGORY_RECORDS, normalize_merchant_key
+
+BRANDS_ID_FILE = Path(__file__).resolve().parents[2] / "data" / "brands_id.json"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS transactions (
@@ -42,6 +46,7 @@ def init_schema() -> None:
     with closing(get_connection()) as conn, conn, conn.cursor() as cur:
         cur.execute(SCHEMA)
     _seed_merchant_categories()
+    _seed_nsi_brands()
 
 
 def _seed_merchant_categories() -> None:
@@ -55,6 +60,35 @@ def _seed_merchant_categories() -> None:
         for record in CATEGORY_RECORDS
         for keyword in record["keywords"]
     ]
+    _upsert_seed_rows(rows)
+
+
+def _seed_nsi_brands() -> None:
+    """Seed merchant_categories from data/brands_id.json, source='nsi'.
+
+    That file is a build-time snapshot (scripts/import_nsi.py), committed to
+    the repo like categories.json - not fetched over the network here. If
+    it hasn't been generated yet, seeding just skips this source.
+    """
+    if not BRANDS_ID_FILE.exists():
+        return
+
+    data = json.loads(BRANDS_ID_FILE.read_text(encoding="utf-8"))
+    rows = [
+        (normalize_merchant_key(brand["name"]), brand["name"], brand["category"], "nsi")
+        for brand in data.get("brands", [])
+    ]
+    _upsert_seed_rows(rows)
+
+
+def _upsert_seed_rows(rows: list[tuple[str, str, str, str]]) -> None:
+    """INSERT ... ON CONFLICT DO NOTHING for seed/nsi rows.
+
+    Idempotent and never clobbers a user correction (source='user') already
+    stored under the same merchant_key - a plain "first write wins" is fine
+    here since seed/nsi rows are re-derived from the same static files every
+    time, not something a user needs re-confirmed.
+    """
     if not rows:
         return
 

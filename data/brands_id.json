@@ -1,0 +1,1344 @@
+{
+  "source": "OpenStreetMap Name Suggestion Index (NSI), filtered to Indonesia",
+  "source_url": "https://github.com/osmlab/name-suggestion-index",
+  "license": "BSD-3-Clause",
+  "nsi_version": "8.0.20260729",
+  "generated_at": "2026-08-06T13:49:18Z",
+  "brands": [
+    {
+      "name": "% Arabica",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "4Fingers Crispy Chicken",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "7-Eleven",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "76",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Afriquia",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Agip",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Air Liquide",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Alfa Express",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Alfamart",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Alfamidi",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Amazon Fresh",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "ampm",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Apotek K-24",
+      "category": "health",
+      "osm_tag": "amenity/pharmacy"
+    },
+    {
+      "name": "Applebee's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Auntie Anne's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Bakmi GM",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "bb.q Chicken",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "BenGong's Tea",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Benihana",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Beyfin",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Black Canyon",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Bonjour",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Boost Juice",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "BP",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Bright Store",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Bubba Gump Shrimp Company",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Burger King",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Cafe Coffee Day",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Caffè Pascucci",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Café Amazon",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "California Fried Chicken",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Caltex",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Carl's Jr.",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Carrefour",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Carrefour Express",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Carrefour Market",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Casino",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "CGV (Indonesia)",
+      "category": "entertainment",
+      "osm_tag": "amenity/cinema"
+    },
+    {
+      "name": "Chatime",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Checkers",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Chevron",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Chicha San Chen",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Chigo x Flip",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Chili's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "China Wok",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Chipotle",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Cinema XXI",
+      "category": "entertainment",
+      "osm_tag": "amenity/cinema"
+    },
+    {
+      "name": "Cinemark",
+      "category": "entertainment",
+      "osm_tag": "amenity/cinema"
+    },
+    {
+      "name": "Cinnabon",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Cinépolis",
+      "category": "entertainment",
+      "osm_tag": "amenity/cinema"
+    },
+    {
+      "name": "Circle K",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Citgo",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "CoCo",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "CoCo Ichibanya",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Coffee Republic",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Coffee Time",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Coffeeshop Company",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Costa",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Costa Drive Thru",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Dairy Queen",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Denny's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Dia Market",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Din Tai Fung",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Ding Tea",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Dodo Pizza",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Domino's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Dunkin'",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Eataly",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "EL&N",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Es Teler 77",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Espressolab",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Esso",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Esso Express",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Extreme Pizza",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "FamilyMart",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Figaro's Pizza",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Fireaway Pizza",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Flash Coffee",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Fogo de Chão",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Food Basics",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Fore Coffee",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Freshmart",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Giant Hypermarket",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Gloria Jean's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Griya",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Guardian (Asia)",
+      "category": "health",
+      "osm_tag": "amenity/pharmacy"
+    },
+    {
+      "name": "Gulf",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Haidilao Hot Pot",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Happy Lemon",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Hard Rock Cafe",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Hardee's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Haus!",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Hero Supermarket",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Hesburger",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "HokBen",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Hooters",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "IHOP",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Indomaret",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Indomaret Fresh",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Intermarché",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "IP",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Ippudo",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "J.Co Donuts",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Janji Jiwa",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "JET",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Joe & The Juice",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Johnny Rockets",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Jollibee",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Juan Valdez Café",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "KBTR",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "KFC",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Kimia Farma",
+      "category": "health",
+      "osm_tag": "amenity/pharmacy"
+    },
+    {
+      "name": "Kopi Kenangan",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Krispy Kreme",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Kung Fu Tea",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "La Place",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Lavazza",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Lawson",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Le Pain Quotidien",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Lidl",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Little Caesars",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "LITTLE SHEEP",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Long John Silver's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Lotte Mart",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Lotteria",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Loving Hut",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Luckin Coffee",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Lukoil",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Lulu Hypermarket",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "M&S Foodhall",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "M&S Simply Food",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Macao Imperial Tea",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Machi machi",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Marathon",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Market Basket",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Marrybrown",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Marugame Udon",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Maxx Coffee",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "McCafé",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "McDonald's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "METRO",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Michel's Patisserie",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Mie Gacoan",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Mission BBQ",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Mister Donut",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Mixue Ice Cream & Tea",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Mo-Mo Paradise",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Mobil",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Mobil Mart",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Mr. Sub",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Nespresso",
+      "category": "food_beverage",
+      "osm_tag": "shop/coffee"
+    },
+    {
+      "name": "Neste",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Nobu",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "NUTTEA",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "O!Save",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Old Chang Kee",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "OldTown White Coffee",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Olive Garden",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "On the Run",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "OneZo Tapioca",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Outback Steakhouse",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Oxxo",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Panda Express",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Papa John's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "PappaRich",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Pelicana",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Pepper Lunch",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Pertamina",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Petit Casino",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Petrol Ofisi",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Petrolimex",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Petronas",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Phở Hòa",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Pita Pit",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Pizza Hut",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Pizza Hut Delivery",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Pizza Hut Express",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Pizza Nova",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "PizzaExpress",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Point Coffee",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Pollo Campero",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Pollo Tropical",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Popeyes",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Potato Corner",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Propan",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "PTT Station",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Puma",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Quickly",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "QuikTrip",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Quiznos",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "RaceTrac",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Red Lobster",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Repsol",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Richeese Factory",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Romantik",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Royaltea 皇茶",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Rubis",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Ruby Tuesday",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Safeway Fuel Station",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Saizeriya",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Saravanaa Bhavan",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Sbarro",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Seattle's Best Coffee",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Second Cup",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Secret Recipe",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Segafredo",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Shake Shack",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Shakey's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Sharetea",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Shell",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Shell Express",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Shell Select",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Shell Shop",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Solaria",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Sonic",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Spar",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Spar Express",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "SPBU Pertamina",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Star Mart",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Starbucks",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Station Service E.Leclerc",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "STK",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Stop Cafe",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Subway",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Super C",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Super Indo",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "T4 Tea House",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Taco Bell",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Telepizza",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Tesco",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Tesco Express",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Texaco",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Texas Chicken",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "TGI Fridays",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "The Chicken Rice Shop",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "The Coffee Bean & Tea Leaf",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Tiger Mart",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Tiger Sugar",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Tim Hortons",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Toby's Estate",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "TOMORO Coffee",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Tony Roma's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Toot'n Totum",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "TotalEnergies",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Ultramar",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "uSmile 昆仑好",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Valero",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Vapiano",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Wagamama",
+      "category": "food_beverage",
+      "osm_tag": "amenity/restaurant"
+    },
+    {
+      "name": "Walmart",
+      "category": "transport",
+      "osm_tag": "amenity/fuel"
+    },
+    {
+      "name": "Watsons",
+      "category": "health",
+      "osm_tag": "amenity/pharmacy"
+    },
+    {
+      "name": "Wayback Burgers",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Wendy's",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Wild Bean Cafe",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Wimpy",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Wingstop",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Xing Fu Tang",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Yi Fang Tea",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "Yogya",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Yomart",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Yoshinoya",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    },
+    {
+      "name": "Гипер Лента",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "Доброном",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "Светофор",
+      "category": "groceries",
+      "osm_tag": "shop/convenience"
+    },
+    {
+      "name": "家乐福",
+      "category": "groceries",
+      "osm_tag": "shop/supermarket"
+    },
+    {
+      "name": "库迪咖啡",
+      "category": "food_beverage",
+      "osm_tag": "amenity/cafe"
+    },
+    {
+      "name": "栄寿司",
+      "category": "food_beverage",
+      "osm_tag": "amenity/fast_food"
+    }
+  ]
+}
