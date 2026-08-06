@@ -194,3 +194,18 @@ def test_category_cascade_falls_back_to_categories_json_when_lookup_misses():
     text = "ALFAMART SUKAJADI\nTotal Rp 25.000"
     merchant_lookup = {"random unrelated merchant": "transport"}
     assert find_category(text, merchant_lookup=merchant_lookup) == "Groceries"
+
+
+def test_category_content_keyword_fallback_for_unrecognised_merchant():
+    # No merchant/brand keyword anywhere (an unbranded neighbourhood
+    # warung), but "ROKOK" as a line item is still enough to signal
+    # Tobacco - cascade step 4.
+    text = "\n".join(["TOKO KELONTONG BU SITI", "ROKOK GUDANG GARAM", "Total Rp 24.000"])
+    assert find_category(text) == "Tobacco"
+
+
+def test_content_keyword_fallback_does_not_override_known_merchant_match():
+    # A known merchant keyword ("alfamart") should win over a content
+    # keyword found elsewhere on the same receipt (step 3 before step 4).
+    text = "\n".join(["ALFAMART SUKAJADI", "ROKOK GUDANG GARAM", "Total Rp 24.000"])
+    assert find_category(text) == "Groceries"

@@ -38,6 +38,15 @@ CATEGORY_RECORDS = _load_category_records()
 # {label: keywords}, e.g. "Groceries" -> ("alfamart", "indomaret", ...)
 CATEGORIES = {record["label"]: tuple(record["keywords"]) for record in CATEGORY_RECORDS}
 
+# {label: content_keywords}, e.g. "Tobacco" -> ("rokok", "gudang garam", ...).
+# Unlike CATEGORIES (merchant/brand names), these are product or receipt-body
+# words - a last-resort signal for when the merchant itself can't be
+# identified at all (cascade step 4, docs/PLAN_ACCURACY_CATEGORIZATION.md
+# section 3.2).
+CONTENT_KEYWORDS = {
+    record["label"]: tuple(record.get("content_keywords", ())) for record in CATEGORY_RECORDS
+}
+
 # merchant_categories.category stores COICOP-derived category IDs (e.g.
 # "groceries"), while transactions.category and the UI use display labels
 # (e.g. "Groceries") - these two maps convert between them.
@@ -106,21 +115,31 @@ def _largest_amount(lines: list[str]) -> float | None:
     return max(amounts) if amounts else None
 
 
-def _match_known_merchant(lowered_text: str) -> tuple[str, str] | None:
-    """Fuzzy keyword lookup against CATEGORIES, tolerant of OCR typos.
+def _best_category_match(lowered_text: str, keyword_map: dict[str, tuple[str, ...]]) -> tuple[str, str] | None:
+    """Fuzzy keyword lookup against a {label: keywords} map, tolerant of OCR typos.
 
     Scores every keyword with rapidfuzz's partial_ratio (best-aligned
     substring similarity) and keeps the highest-scoring keyword that clears
     FUZZY_MATCH_THRESHOLD. Ties keep the first keyword found, so results are
-    deterministic given CATEGORIES' fixed iteration order.
+    deterministic given the map's fixed iteration order.
     """
     best: tuple[float, str, str] | None = None
-    for category, keywords in CATEGORIES.items():
+    for category, keywords in keyword_map.items():
         for keyword in keywords:
             score = fuzz.partial_ratio(keyword, lowered_text)
             if score >= FUZZY_MATCH_THRESHOLD and (best is None or score > best[0]):
                 best = (score, category, keyword)
     return (best[1], best[2]) if best else None
+
+
+def _match_known_merchant(lowered_text: str) -> tuple[str, str] | None:
+    """Fuzzy match against CATEGORIES (merchant/brand keywords)."""
+    return _best_category_match(lowered_text, CATEGORIES)
+
+
+def _match_content_keyword(lowered_text: str) -> tuple[str, str] | None:
+    """Fuzzy match against CONTENT_KEYWORDS (receipt-body product/context words)."""
+    return _best_category_match(lowered_text, CONTENT_KEYWORDS)
 
 
 def _best_fuzzy_key(key: str, candidates) -> str | None:
@@ -140,8 +159,13 @@ def find_category(text: str, merchant_lookup: dict[str, str] | None = None) -> s
     1. Exact match on the normalised merchant name in merchant_lookup
        (merchant_categories table: user corrections + seed + NSI data).
     2. Fuzzy match against merchant_lookup's keys.
-    3. Fuzzy keyword match against data/categories.json (pre-7.3 behaviour),
-       used whenever merchant_lookup is empty/unset or steps 1-2 miss.
+    3. Fuzzy keyword match against data/categories.json's merchant/brand
+       keywords (pre-7.3 behaviour), used whenever merchant_lookup is
+       empty/unset or steps 1-2 miss.
+    4. Fuzzy match against data/categories.json's content_keywords - product
+       or receipt-body words (e.g. "rokok", "pertalite") that identify a
+       category even when the merchant name itself is unrecognisable or too
+       OCR-mangled to match at all.
     merchant_lookup is caller-supplied (not queried here) so this stays a
     pure function extract.py's tests can exercise without a database.
     """
@@ -154,8 +178,13 @@ def find_category(text: str, merchant_lookup: dict[str, str] | None = None) -> s
         if fuzzy_key:
             return ID_TO_LABEL.get(merchant_lookup[fuzzy_key], DEFAULT_CATEGORY)
 
-    match = _match_known_merchant(text.lower())
-    return match[0] if match else DEFAULT_CATEGORY
+    lowered_text = text.lower()
+    match = _match_known_merchant(lowered_text)
+    if match:
+        return match[0]
+
+    content_match = _match_content_keyword(lowered_text)
+    return content_match[0] if content_match else DEFAULT_CATEGORY
 
 
 def find_merchant(text: str) -> str:
