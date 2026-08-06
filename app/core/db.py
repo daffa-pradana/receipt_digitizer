@@ -6,11 +6,20 @@ import psycopg2
 from psycopg2.extras import execute_values
 
 from app import config
+from app.core import auth
 from app.core.extract import CATEGORY_RECORDS, normalize_merchant_key
 
 BRANDS_ID_FILE = Path(__file__).resolve().parents[2] / "data" / "brands_id.json"
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS users (
+    id            SERIAL PRIMARY KEY,
+    email         TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    name          TEXT,
+    created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS transactions (
     id          SERIAL PRIMARY KEY,
     source_file TEXT,
@@ -20,6 +29,13 @@ CREATE TABLE IF NOT EXISTS transactions (
     raw_text    TEXT,
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- ADD COLUMN IF NOT EXISTS: CREATE TABLE IF NOT EXISTS above is a no-op on
+-- a transactions table that already existed pre-Phase-8.2, so the new
+-- column needs its own idempotent migration for databases created before
+-- accounts existed. Nullable: rows saved before accounts existed have no
+-- owner, and this app was single-user until now.
+ALTER TABLE transactions ADD COLUMN IF NOT EXISTS user_id INTEGER REFERENCES users(id);
 
 CREATE TABLE IF NOT EXISTS merchant_categories (
     merchant_key    TEXT PRIMARY KEY,
@@ -104,6 +120,37 @@ def _upsert_seed_rows(rows: list[tuple[str, str, str, str]]) -> None:
         )
 
 
+def create_user(email: str, password: str, name: str | None = None) -> int:
+    """Hash the password and insert a new user. Raises psycopg2.errors.UniqueViolation on a duplicate email."""
+    password_hash = auth.hash_password(password)
+    with closing(get_connection()) as conn, conn, conn.cursor() as cur:
+        cur.execute(
+            "INSERT INTO users (email, password_hash, name) VALUES (%s, %s, %s) RETURNING id",
+            (email, password_hash, name),
+        )
+        return cur.fetchone()[0]
+
+
+def get_user_by_email(email: str) -> dict | None:
+    with closing(get_connection()) as conn, conn, conn.cursor() as cur:
+        cur.execute(
+            "SELECT id, email, password_hash, name FROM users WHERE email = %s", (email,)
+        )
+        row = cur.fetchone()
+        if row is None:
+            return None
+        return {"id": row[0], "email": row[1], "password_hash": row[2], "name": row[3]}
+
+
+def authenticate_user(email: str, password: str) -> dict | None:
+    """Verify email/password. Returns the user (without password_hash) on success, else None."""
+    user = get_user_by_email(email)
+    if user is None or not auth.verify_password(password, user["password_hash"]):
+        return None
+    del user["password_hash"]
+    return user
+
+
 def get_merchant_category_lookup() -> dict[str, str]:
     """{merchant_key: category_id} for every known merchant (seed + nsi + user)."""
     with closing(get_connection()) as conn, conn, conn.cursor() as cur:
@@ -148,6 +195,7 @@ def insert_transactions(rows: list[dict]) -> None:
             row.get("merchant"),
             row.get("category") or "Uncategorised",
             row["amount"],
+            row.get("user_id"),
             row.get("raw_text"),
         )
         for row in rows
@@ -157,21 +205,21 @@ def insert_transactions(rows: list[dict]) -> None:
         execute_values(
             cur,
             """
-            INSERT INTO transactions (source_file, merchant, category, amount, raw_text)
+            INSERT INTO transactions (source_file, merchant, category, amount, user_id, raw_text)
             VALUES %s
             """,
             values,
         )
 
 
-def spending_by_category() -> list[tuple[str, float]]:
+def spending_by_category(user_id: int | None = None) -> list[tuple[str, float]]:
+    query = "SELECT category, SUM(amount) FROM transactions"
+    params: tuple = ()
+    if user_id is not None:
+        query += " WHERE user_id = %s"
+        params = (user_id,)
+    query += " GROUP BY category ORDER BY SUM(amount) DESC"
+
     with closing(get_connection()) as conn, conn, conn.cursor() as cur:
-        cur.execute(
-            """
-            SELECT category, SUM(amount)
-            FROM transactions
-            GROUP BY category
-            ORDER BY SUM(amount) DESC
-            """
-        )
+        cur.execute(query, params)
         return cur.fetchall()
