@@ -5,7 +5,7 @@ import plotly.express as px
 import streamlit as st
 
 from app.core import db, ocr, preprocess
-from app.core.extract import CATEGORIES, DEFAULT_CATEGORY, LABEL_TO_ID, extract, normalize_merchant_key
+from app.core.extract import CATEGORIES, DEFAULT_CATEGORY, extract, merchant_category_entry
 
 MAX_FILES = 5
 LOW_CONFIDENCE_THRESHOLD = 0.4
@@ -57,17 +57,11 @@ def process_files(files) -> pd.DataFrame:
 
 
 def _merchant_category_entries(df: pd.DataFrame) -> list[tuple[str, str, str]]:
-    """Build (merchant_key, display_name, category_id) write-back rows.
-
-    Rows left as "Uncategorised" are skipped: there is no COICOP-derived
-    category ID for it, and it isn't confirmed knowledge worth remembering.
-    """
     entries = []
     for merchant, category in zip(df["merchant"], df["category"]):
-        category_id = LABEL_TO_ID.get(category)
-        if not merchant or category_id is None:
-            continue
-        entries.append((normalize_merchant_key(merchant), merchant, category_id))
+        entry = merchant_category_entry(merchant, category)
+        if entry:
+            entries.append(entry)
     return entries
 
 

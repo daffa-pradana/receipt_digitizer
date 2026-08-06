@@ -228,3 +228,71 @@ def spending_by_category(user_id: int | None = None) -> list[tuple[str, float]]:
     with closing(get_connection()) as conn, conn, conn.cursor() as cur:
         cur.execute(query, params)
         return cur.fetchall()
+
+
+SPENDING_PERIOD_GRANULARITIES = {"day", "week", "month"}
+
+
+def spending_by_period(user_id: int, granularity: str = "month") -> list[tuple]:
+    """Spending grouped by day/week/month, oldest first - powers the trend chart.
+
+    granularity is only ever one of SPENDING_PERIOD_GRANULARITIES (validated
+    by the API layer) and passed as a bound parameter to date_trunc, not
+    interpolated into the query string, so this stays injection-safe.
+    """
+    if granularity not in SPENDING_PERIOD_GRANULARITIES:
+        raise ValueError(f"Unsupported granularity: {granularity!r}")
+
+    with closing(get_connection()) as conn, conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT date_trunc(%s, transaction_date)::date AS period, SUM(amount)
+            FROM transactions
+            WHERE user_id = %s AND transaction_date IS NOT NULL
+            GROUP BY period
+            ORDER BY period
+            """,
+            (granularity, user_id),
+        )
+        return cur.fetchall()
+
+
+def get_kpis(user_id: int) -> dict:
+    """Total spent, transaction count, average, largest expense, top category."""
+    with closing(get_connection()) as conn, conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT COUNT(*), COALESCE(SUM(amount), 0), COALESCE(AVG(amount), 0), COALESCE(MAX(amount), 0)
+            FROM transactions
+            WHERE user_id = %s
+            """,
+            (user_id,),
+        )
+        count, total, average, largest = cur.fetchone()
+
+    by_category = spending_by_category(user_id)
+    top_category = by_category[0][0] if by_category else None
+
+    return {
+        "transaction_count": count,
+        "total_spent": float(total),
+        "average": float(average),
+        "largest_expense": float(largest),
+        "top_category": top_category,
+    }
+
+
+def get_transactions(user_id: int) -> list[dict]:
+    """The transaction ledger for one user, most recent first."""
+    with closing(get_connection()) as conn, conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT id, source_file, merchant, category, amount, transaction_date, created_at
+            FROM transactions
+            WHERE user_id = %s
+            ORDER BY transaction_date DESC NULLS LAST, created_at DESC
+            """,
+            (user_id,),
+        )
+        columns = [column.name for column in cur.description]
+        return [dict(zip(columns, row)) for row in cur.fetchall()]

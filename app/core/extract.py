@@ -215,3 +215,17 @@ def extract(
         "amount": find_amount(full_text),
         "confidence": confidence,
     }
+
+
+def merchant_category_entry(merchant: str, category_label: str) -> tuple[str, str, str] | None:
+    """(merchant_key, display_name, category_id) for db.upsert_merchant_categories, or None to skip.
+
+    Skips rows with no merchant name or a category with no COICOP ID (i.e.
+    DEFAULT_CATEGORY - there's no confirmed knowledge to write back). Shared
+    by both the Streamlit review table's Save button and the FastAPI
+    /transactions endpoint, so the write-back rule only lives in one place.
+    """
+    category_id = LABEL_TO_ID.get(category_label)
+    if not merchant or category_id is None:
+        return None
+    return (normalize_merchant_key(merchant), merchant, category_id)
