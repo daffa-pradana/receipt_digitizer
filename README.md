@@ -38,7 +38,11 @@ cp .env.example .env      # adjust the password if you like
 make up
 ```
 
-Open http://localhost:8501
+Open http://localhost:8501 (Streamlit, current UI) or http://localhost:5173
+(the new React dashboard, Phase 8 — talks to the FastAPI layer at
+http://localhost:8000). Both run side by side against the same database
+until the React UI is confirmed working end to end (see `docs/ACTION_PLAN.md`
+Phase 8.6).
 
 `make` wraps the common Docker commands so you don't need to remember the raw `docker compose` invocations:
 
