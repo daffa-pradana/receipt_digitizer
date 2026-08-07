@@ -187,6 +187,25 @@ def find_category(text: str, merchant_lookup: dict[str, str] | None = None) -> s
     return content_match[0] if content_match else DEFAULT_CATEGORY
 
 
+MERCHANT_ZONE_EDGE_LINES = 3
+
+
+def _merchant_zone(text: str) -> str:
+    """The first/last few non-empty lines - where a store name or contact
+    footer actually lives, as opposed to the line-item body in between.
+
+    Restricting the merchant-keyword fallback to this zone (rather than the
+    whole receipt) matters because a coincidental keyword match against a
+    *product* name in the body (e.g. "Kopi" as a menu item on a bakery's
+    receipt, brand keyword "kopi") would otherwise wrongly override a
+    perfectly readable header just because that keyword isn't repeated in
+    the header itself.
+    """
+    lines = [line for line in text.splitlines() if line.strip()]
+    zone_lines = lines[:MERCHANT_ZONE_EDGE_LINES] + lines[-MERCHANT_ZONE_EDGE_LINES:]
+    return "\n".join(zone_lines)
+
+
 def find_merchant(text: str) -> str:
     first_line = ""
     for line in text.splitlines():
@@ -197,9 +216,10 @@ def find_merchant(text: str) -> str:
 
     # Receipt headers (store name/logo) are often the worst-OCR'd part of the
     # image. If the first line doesn't already contain a known merchant
-    # keyword, prefer that keyword (found anywhere, e.g. a footer contact
-    # line) over the garbled first line.
-    match = _match_known_merchant(text.lower())
+    # keyword, prefer that keyword - but only if it's found near the top or
+    # bottom of the receipt (e.g. a garbled header, or a footer contact
+    # line), not anywhere in the line-item body.
+    match = _match_known_merchant(_merchant_zone(text).lower())
     if match and match[1] not in first_line.lower():
         return match[1].title()
 

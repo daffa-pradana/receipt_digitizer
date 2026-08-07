@@ -226,3 +226,30 @@ def test_merchant_category_entry_skips_uncategorised():
 
 def test_merchant_category_entry_skips_empty_merchant():
     assert merchant_category_entry("", "Groceries") is None
+
+
+def test_merchant_not_overridden_by_a_keyword_matching_a_line_item():
+    # Real receipt from Roti'O: the store name is perfectly readable in the
+    # header, but "KOPI'O ..." is a *product* line in the body that happens
+    # to fuzzy-match the "kopi" brand keyword. The header must win - the
+    # keyword fallback only applies near the top/bottom of the receipt.
+    text = "\n".join(
+        [
+            "ROTI'O STASIUN PONDOK CINA (NEW)",
+            "www.rotio.id",
+            "Cashier : Wiwin Febrianti",
+            "ROTI'O",
+            "1 x 15,000 =",
+            "15,000",
+            "KOPI'O BROWN SUGAR 16 OZ (CB)",
+            "1 x 25,000 =",
+            "25,000",
+            "SUBTOTAL",
+            "2 PCS",
+            "TOTAL : RP",
+            "30,000",
+            "Terima Kasih",
+        ]
+    )
+    assert find_merchant(text) == "ROTI'O STASIUN PONDOK CINA (NEW)"
+    assert find_category(text) == "F&B"
