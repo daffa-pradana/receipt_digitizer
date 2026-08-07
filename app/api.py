@@ -187,6 +187,16 @@ def list_transactions(current_user: dict = Depends(get_current_user)) -> list[di
     return db.get_transactions(current_user["id"])
 
 
+@app.delete("/transactions/{transaction_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_transaction(
+    transaction_id: int, current_user: dict = Depends(get_current_user)
+) -> None:
+    deleted = db.delete_transaction(transaction_id, current_user["id"])
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Transaction not found")
+    return None
+
+
 # ---- upload, review, save --------------------------------------------------
 
 

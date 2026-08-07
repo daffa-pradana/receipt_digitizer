@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { api } from "../api/client";
+import { api, ApiError } from "../api/client";
 import type { Transaction } from "../api/types";
 import { CATEGORY_OPTIONS } from "../api/types";
 import { useAsync } from "../lib/useAsync";
@@ -9,12 +9,28 @@ import "./TransactionsPage.css";
 type SortKey = "transaction_date" | "merchant" | "category" | "amount";
 
 export function TransactionsPage() {
-  const { data, loading, error } = useAsync(() => api.transactions(), []);
+  const { data, loading, error, reload } = useAsync(() => api.transactions(), []);
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string>("All");
   const [sortKey, setSortKey] = useState<SortKey>("transaction_date");
   const [sortDesc, setSortDesc] = useState(true);
   const [expandedId, setExpandedId] = useState<number | null>(null);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  async function handleDelete(id: number) {
+    if (!window.confirm("Delete this transaction? This can't be undone.")) return;
+    setDeleteError(null);
+    setDeletingId(id);
+    try {
+      await api.deleteTransaction(id);
+      reload();
+    } catch (err) {
+      setDeleteError(err instanceof ApiError ? err.message : "Could not delete this transaction.");
+    } finally {
+      setDeletingId(null);
+    }
+  }
 
   const transactions = data ?? [];
 
@@ -75,6 +91,7 @@ export function TransactionsPage() {
 
       {loading && <p className="muted">Loading...</p>}
       {error && <p className="error-text">{error}</p>}
+      {deleteError && <p className="error-text">{deleteError}</p>}
 
       {!loading && !error && filtered.length === 0 && (
         <div className="card">
@@ -91,6 +108,7 @@ export function TransactionsPage() {
                 <SortableHeader label="Merchant" active={sortKey === "merchant"} desc={sortDesc} onClick={() => toggleSort("merchant")} />
                 <SortableHeader label="Category" active={sortKey === "category"} desc={sortDesc} onClick={() => toggleSort("category")} />
                 <SortableHeader label="Amount" active={sortKey === "amount"} desc={sortDesc} onClick={() => toggleSort("amount")} />
+                <th aria-label="Actions" />
               </tr>
             </thead>
             <tbody>
@@ -100,6 +118,8 @@ export function TransactionsPage() {
                   row={row}
                   expanded={expandedId === row.id}
                   onToggle={() => setExpandedId((current) => (current === row.id ? null : row.id))}
+                  onDelete={() => handleDelete(row.id)}
+                  deleting={deletingId === row.id}
                 />
               ))}
             </tbody>
@@ -134,10 +154,14 @@ function TransactionRow({
   row,
   expanded,
   onToggle,
+  onDelete,
+  deleting,
 }: {
   row: Transaction;
   expanded: boolean;
   onToggle: () => void;
+  onDelete: () => void;
+  deleting: boolean;
 }) {
   return (
     <>
@@ -150,10 +174,24 @@ function TransactionRow({
         <td data-label="Amount" className="transactions-amount">
           {formatRupiah(row.amount)}
         </td>
+        <td data-label="" className="transactions-actions">
+          <button
+            type="button"
+            className="btn-icon-delete"
+            title="Delete transaction"
+            disabled={deleting}
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete();
+            }}
+          >
+            {deleting ? "…" : "🗑️"}
+          </button>
+        </td>
       </tr>
       {expanded && (
         <tr className="transactions-detail-row">
-          <td colSpan={4}>
+          <td colSpan={5}>
             <div className="transactions-detail">
               <div>
                 <strong>Source file:</strong> {row.source_file ?? "—"}
