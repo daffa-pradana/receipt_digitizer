@@ -296,3 +296,13 @@ def get_transactions(user_id: int) -> list[dict]:
         )
         columns = [column.name for column in cur.description]
         return [dict(zip(columns, row)) for row in cur.fetchall()]
+
+
+def delete_transaction(transaction_id: int, user_id: int) -> bool:
+    """Delete one transaction, scoped to its owner. True if a row was deleted."""
+    with closing(get_connection()) as conn, conn, conn.cursor() as cur:
+        cur.execute(
+            "DELETE FROM transactions WHERE id = %s AND user_id = %s",
+            (transaction_id, user_id),
+        )
+        return cur.rowcount > 0

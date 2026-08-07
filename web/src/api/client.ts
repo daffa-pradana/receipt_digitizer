@@ -82,6 +82,8 @@ export const api = {
 
   transactions: () => request<Transaction[]>("/transactions"),
 
+  deleteTransaction: (id: number) => request<void>(`/transactions/${id}`, { method: "DELETE" }),
+
   processReceipts: (files: File[]) => {
     const formData = new FormData();
     files.forEach((file) => formData.append("files", file));
